@@ -1,0 +1,403 @@
+/* ── Page ─────────────────────────────────────────────────────────────────── */
+.diy-page {
+  min-height: calc(100vh - 70px);
+  padding: 80px 24px 80px;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  z-index: 1;
+  overflow-y: auto;
+}
+
+.diy-light { color: #1a1a1a; }
+.diy-dark  { color: #f0e0ff; }
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.diy-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.diy-title {
+  font-family: 'Modak', cursive;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: #d63384;
+  margin: 0 0 6px;
+  text-shadow: 2px 2px 0 #ffb3d9;
+}
+
+.diy-dark .diy-title { color: #ff6eb4; text-shadow: 2px 2px 0 #6b0040; }
+
+.diy-subtitle {
+  font-size: 0.95rem;
+  color: #a06090;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+.diy-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .diy-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Builder panel ───────────────────────────────────────────────────────── */
+.diy-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.diy-section {
+  background: rgba(255,255,255,0.7);
+  border: 1.5px solid rgba(255,200,230,0.6);
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+}
+
+.diy-dark .diy-section {
+  background: rgba(60,0,40,0.5);
+  border-color: rgba(180,60,120,0.4);
+}
+
+.diy-section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #d63384;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.diy-dark .diy-section-title { color: #ff6eb4; }
+
+.diy-step-price {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a06090;
+  background: #fde8f5;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-left: auto;
+}
+
+.diy-dark .diy-step-price { background: rgba(180,60,120,0.25); color: #e0a0c0; }
+
+/* ── Base type buttons ───────────────────────────────────────────────────── */
+.diy-base-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 500px) {
+  .diy-base-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.diy-base-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border: 2px solid #f0c0e0;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.6);
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #a06090;
+  transition: all 0.2s;
+}
+
+.diy-base-btn:hover {
+  border-color: #d63384;
+  background: #fde8f5;
+  transform: translateY(-2px);
+}
+
+.diy-base-active {
+  border-color: #d63384 !important;
+  background: linear-gradient(135deg, #ffe0f0, #ffc0e0) !important;
+  color: #d63384 !important;
+  box-shadow: 0 4px 14px rgba(214,51,132,0.25);
+}
+
+.diy-base-emoji { font-size: 2rem; }
+
+.diy-dark .diy-base-btn {
+  background: rgba(80,0,60,0.4);
+  border-color: #8b2060;
+  color: #f0b0d0;
+}
+
+/* ── Ingredient chips ────────────────────────────────────────────────────── */
+.diy-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.diy-chip {
+  padding: 7px 16px;
+  border: 1.5px solid #f0c0e0;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.6);
+  color: #a06090;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.diy-chip:hover {
+  border-color: #d63384;
+  background: #fde8f5;
+}
+
+.diy-chip-active {
+  background: linear-gradient(135deg, #ff6eb4, #d63384) !important;
+  border-color: transparent !important;
+  color: white !important;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(214,51,132,0.3);
+}
+
+.diy-chip-check { font-size: 0.75rem; }
+
+.diy-dark .diy-chip {
+  background: rgba(80,0,60,0.35);
+  border-color: #8b2060;
+  color: #f0b0d0;
+}
+
+/* Reset button */
+.diy-reset-btn {
+  align-self: flex-start;
+  padding: 8px 20px;
+  border: 2px solid #f0c0e0;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.6);
+  color: #a06090;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  backdrop-filter: blur(8px);
+}
+
+.diy-reset-btn:hover {
+  border-color: #d63384;
+  color: #d63384;
+  background: #fde8f5;
+}
+
+/* ── Preview card ────────────────────────────────────────────────────────── */
+.diy-preview {
+  position: sticky;
+  top: 90px;
+}
+
+.diy-preview-card {
+  background: rgba(255,255,255,0.8);
+  border: 1.5px solid rgba(255,200,230,0.7);
+  border-radius: 24px;
+  padding: 24px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 48px rgba(214,51,132,0.15);
+}
+
+.diy-dark .diy-preview-card {
+  background: rgba(60,0,40,0.6);
+  border-color: rgba(180,60,120,0.5);
+}
+
+.diy-preview-title {
+  font-family: 'Modak', cursive;
+  font-size: 1.5rem;
+  color: #d63384;
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.diy-dark .diy-preview-title { color: #ff6eb4; }
+
+/* Illustration */
+.diy-illustration {
+  min-height: 200px;
+  background: linear-gradient(135deg, #fde8f5, #f0e0ff);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.diy-dark .diy-illustration {
+  background: linear-gradient(135deg, rgba(80,0,60,0.4), rgba(40,0,80,0.4));
+}
+
+.diy-illustration-empty {
+  text-align: center;
+  color: #c090b0;
+  font-size: 0.9rem;
+}
+
+.diy-layers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  min-height: 180px;
+}
+
+.diy-layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.diy-layer-label {
+  font-size: 0.72rem;
+  color: #a06090;
+  font-weight: 600;
+  text-align: center;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.5) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+
+
+.diy-dark .diy-layer-label { color: #e0a0c0; }
+
+/* Description */
+.diy-description {
+  background: rgba(255,240,250,0.8);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: #7a4080;
+  line-height: 1.6;
+  font-style: italic;
+  min-height: 60px;
+}
+
+.diy-dark .diy-description {
+  background: rgba(80,0,60,0.3);
+  color: #e0a0c0;
+}
+
+/* Price row */
+.diy-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #ffe0f0, #f0d0ff);
+  border-radius: 12px;
+}
+
+.diy-dark .diy-price-row {
+  background: linear-gradient(135deg, rgba(180,0,80,0.2), rgba(80,0,180,0.2));
+}
+
+.diy-price-label {
+  font-weight: 700;
+  color: #a06090;
+  font-size: 0.9rem;
+}
+
+.diy-price-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #d63384;
+}
+
+.diy-dark .diy-price-value { color: #ff6eb4; }
+
+/* Saved message */
+.diy-saved-msg {
+  text-align: center;
+  color: #d63384;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  animation: popIn 0.3s ease;
+}
+
+/* Action buttons */
+.diy-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.diy-save-btn, .diy-cart-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.diy-save-btn {
+  background: rgba(255,255,255,0.8);
+  border: 2px solid #d63384;
+  color: #d63384;
+}
+
+.diy-save-btn:hover:not(:disabled) {
+  background: #fde8f5;
+  transform: translateY(-2px);
+}
+
+.diy-cart-btn {
+  background: linear-gradient(135deg, #ff6eb4, #d63384);
+  color: white;
+  box-shadow: 0 6px 20px rgba(214,51,132,0.35);
+}
+
+.diy-cart-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(214,51,132,0.45);
+}
+
+.diy-save-btn:disabled, .diy-cart-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.diy-dark .diy-save-btn {
+  background: rgba(60,0,40,0.5);
+  border-color: #ff6eb4;
+  color: #ff6eb4;
+}

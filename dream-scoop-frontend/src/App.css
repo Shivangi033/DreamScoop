@@ -1,0 +1,61 @@
+
+/* App.css */
+.light-mode {
+  /* App.css */
+  
+
+  /* This pulls directly from your public folder */
+  background-image: url('/bg.png'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  transition: all 0.5s ease;
+}
+
+.dark-mode {
+  /* You can add a dark filter over the same image */
+  background: url('/bgn.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  transition: all 0.5s ease;
+}
+/* IMPORTANT: Ensure pages don't have solid white backgrounds */
+.home, .orders, .account {
+  background: transparent !important;
+}
+/* App.css */
+.light-mode .main-heading {
+  color: #ff69b4; /* Classic Pink */
+  text-shadow: 4px 4px 0px #030303;
+}
+
+.dark-mode .main-heading {
+  color: #48025e; /* Neon Magenta */
+  text-shadow: 2px 2px 10px rgb(0, 0, 0); /* Glow effect */
+}
+
+.description-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+ padding-bottom: 80px !important; 
+  margin-top: 20px !important;
+}
+
+.hero-description {
+  /* This forces the text to wrap and stay in the middle */
+  max-width: 500px; 
+  
+  /* Font Styling */
+  font-family: 'Quicksand', sans-serif; /* Clean and rounded */
+  font-size: 1.1rem;
+  color: #FFFFFF;
+  text-align: center;
+  line-height: 1.4;
+  position: relative; 
+  z-index: 2;
+ 
+}
