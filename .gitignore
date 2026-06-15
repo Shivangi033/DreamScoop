@@ -26,9 +26,6 @@ node_modules/.vite
 .vscode/
 .idea/
 
-# npm package locks
-package-lock.json
-
 # Temporary files
 *.tmp
 *.temp
